@@ -10,7 +10,8 @@ pub(crate) fn media_type(label: &str, argument: &str) -> Result<ReprType> {
     })?;
     let mut result = ReprType::new(media.essence().to_string());
     for (name, value) in media.params.iter() {
-        result = result.with_param(name.as_str().to_ascii_lowercase(), value.as_str());
+        // ReprType quotes parameter values when rendering the media type.
+        result = result.with_param(name.as_str().to_ascii_lowercase(), value.unquoted_str());
     }
     Ok(result.with_param("charset", "utf-8"))
 }
